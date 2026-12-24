@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gjenerues i faturave</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Gjenerues i faturave</h1><p>Plotëso të dhënat dhe shkarko faturën si PDF.</p></header>
+<form id="f" autocomplete="off" novalidate>
+<section><h2>Biznesi yt</h2>
+<div class="grid">
+<label class="wide">Emri i biznesit<input id="b_name"></label>
+<label>Numri unik (NUI)<input id="b_nui" inputmode="numeric"></label>
+<label>Numri i TVSH-së<input id="b_vat" inputmode="numeric"></label>
+<label>Adresa<input id="b_addr"></label>
+<label>Telefoni<input id="b_tel" type="tel"></label>
+<label class="wide">Llogaria bankare (opsionale)<input id="b_bank"></label>
+</div><p class="hint">Këto ruhen vetëm në këtë pajisje.</p></section>
+<section><h2>Klienti</h2>
+<div class="grid">
+<label class="wide">Emri i klientit<input id="c_name"></label>
+<label>Numri unik (NUI)<input id="c_nui" inputmode="numeric"></label>
+<label>Adresa<input id="c_addr"></label>
+</div></section>
+<section><h2>Fatura</h2>
+<div class="grid">
+<label>Numri i faturës<input id="i_no"></label>
+<label>Data<input id="i_date" type="date"></label>
+</div></section>
+<section><h2>Artikujt</h2>
+<label class="check"><input id="incl" type="checkbox" checked> Çmimet e përfshijnë TVSH-në</label>
+<div id="items"></div>
+<button type="button" id="add" class="ghost">+ Shto artikull</button>
+</section>
+<section><h2>Shënim</h2><label>Teksti në fund të faturës (opsional)<textarea id="note" rows="2"></textarea></label></section>
+<section class="sum" aria-live="polite"><dl id="totals"></dl></section>
+<p id="msg" role="alert"></p>
+<div class="actions"><button type="submit">Shkarko PDF</button><button type="button" id="share" class="ghost" hidden>Ndaj</button><button type="button" id="new" class="ghost">Faturë e re</button></div>
+</form>
+<template id="row"><fieldset class="item">
+<label class="desc">Përshkrimi<input data-k="desc" list="sugg"></label>
+<label>Sasia<input data-k="qty" inputmode="decimal"></label>
+<label>Njësia<select data-k="unit"><option>litra</option><option>copë</option><option>kg</option><option>orë</option><option>shërbim</option></select></label>
+<label>Çmimi (€)<input data-k="price" inputmode="decimal"></label>
+<label>TVSH<select data-k="rate"><option value="18">18%</option><option value="8">8%</option><option value="0">0%</option></select></label>
+<div class="line"><output data-k="total">0,00 €</output><button type="button" class="del">Fshij</button></div>
+</fieldset></template>
+<datalist id="sugg"><option>Naftë</option><option>Benzinë</option><option>Gaz (LPG)</option></datalist>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/fonts.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
